@@ -1,490 +1,346 @@
-\# Employee Management API
+# Employee Management API
 
+A production-oriented **RESTful Employee Management API** built with **Java and Spring Boot**, demonstrating modern backend engineering practices including layered architecture, Spring Data JPA, centralized exception handling, RESTful API design, and database persistence.
 
+> 🚧 This project is actively evolving from a foundational Spring Boot service into a production-ready backend application.
 
-A RESTful Employee Management API built with \*\*Java and Spring Boot\*\*, demonstrating clean backend development practices including layered architecture, REST endpoints, Spring Data JPA, H2 database integration, validation, and centralized exception handling.
+---
 
+## 🛠️ Tech Stack
 
+| Technology          | Purpose                       |
+| ------------------- | ----------------------------- |
+| **Java**            | Application development       |
+| **Spring Boot**     | Backend framework             |
+| **Spring Web**      | REST API development          |
+| **Spring Data JPA** | Data access layer             |
+| **Hibernate**       | ORM                           |
+| **H2 Database**     | Local development database    |
+| **Maven**           | Build & dependency management |
+| **JUnit**           | Testing                       |
 
-\## 🚀 Tech Stack
+---
 
+## 🏗️ Architecture
 
-
-\* \*\*Java 17+\*\*
-
-\* \*\*Spring Boot\*\*
-
-\* \*\*Spring Data JPA\*\*
-
-\* \*\*Hibernate\*\*
-
-\* \*\*H2 Database\*\*
-
-\* \*\*Maven\*\*
-
-\* \*\*REST API\*\*
-
-\* \*\*JUnit\*\*
-
-\* \*\*Eclipse / IntelliJ IDEA\*\*
-
-
-
-\## 🏗️ Architecture
-
-
-
-The application follows a layered Spring Boot architecture:
-
-
+The application follows a layered architecture that separates API handling, business logic, and data access.
 
 ```text
-
-&#x20;                   Client
-
-&#x20;                     │
-
-&#x20;                     ▼
-
-&#x20;            ┌─────────────────┐
-
-&#x20;            │ EmployeeController│
-
-&#x20;            └────────┬────────┘
-
-&#x20;                     │
-
-&#x20;                     ▼
-
-&#x20;            ┌─────────────────┐
-
-&#x20;            │ EmployeeService │
-
-&#x20;            └────────┬────────┘
-
-&#x20;                     │
-
-&#x20;                     ▼
-
-&#x20;            ┌─────────────────┐
-
-&#x20;            │ EmployeeRepository│
-
-&#x20;            └────────┬────────┘
-
-&#x20;                     │
-
-&#x20;                     ▼
-
-&#x20;            ┌─────────────────┐
-
-&#x20;            │ H2 Database     │
-
-&#x20;            └─────────────────┘
-
+                    ┌──────────────┐
+                    │    Client    │
+                    └──────┬───────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │ Employee Controller │
+                │     REST Layer      │
+                └──────────┬──────────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │   Employee Service  │
+                │   Business Logic    │
+                └──────────┬──────────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │ Employee Repository │
+                │     Data Access     │
+                └──────────┬──────────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │    H2 Database      │
+                └─────────────────────┘
 ```
 
+### Exception Handling
 
-
-\### Exception Handling
-
-
-
-The API uses centralized exception handling:
-
-
+Exceptions are handled centrally using a global exception handler.
 
 ```text
-
+Request
+   │
+   ▼
 Controller
-
-&#x20;   │
-
-&#x20;   ▼
-
+   │
+   ▼
 Service
-
-&#x20;   │
-
-&#x20;   ├── Employee Found → Response
-
-&#x20;   │
-
-&#x20;   └── Employee Not Found
-
-&#x20;             │
-
-&#x20;             ▼
-
-&#x20;   GlobalExceptionHandler
-
-&#x20;             │
-
-&#x20;             ▼
-
-&#x20;       ErrorResponse
-
+   │
+   ├── Employee Found
+   │       │
+   │       ▼
+   │    Response
+   │
+   └── Employee Not Found
+           │
+           ▼
+   EmployeeNotFoundException
+           │
+           ▼
+   GlobalExceptionHandler
+           │
+           ▼
+      ErrorResponse
 ```
 
+This keeps error handling consistent across the API instead of duplicating exception logic in individual controllers.
 
+---
 
-\## ✨ Features
+## ✨ Current Features
 
+* Create employees
+* Retrieve all employees
+* Retrieve an employee by ID
+* Update employee information
+* Delete employees
+* Spring Data JPA persistence
+* H2 in-memory database
+* Layered architecture
+* Custom `EmployeeNotFoundException`
+* Centralized exception handling
+* Structured error responses
+* RESTful HTTP status codes
+* Maven-based project configuration
 
+---
 
-\* Create an employee
-
-\* Retrieve all employees
-
-\* Retrieve employee by ID
-
-\* Update employee information
-
-\* Delete an employee
-
-\* Employee persistence using Spring Data JPA
-
-\* H2 in-memory database
-
-\* Centralized exception handling
-
-\* Custom `EmployeeNotFoundException`
-
-\* RESTful HTTP status codes
-
-\* Unit test foundation
-
-
-
-\## 📁 Project Structure
-
-
-
-```text
-
-employee-api
-
-│
-
-├── src
-
-│   ├── main
-
-│   │   ├── java
-
-│   │   │   └── com.example.employee\_api
-
-│   │   │       ├── controller
-
-│   │   │       │   └── EmployeeController.java
-
-│   │   │       │
-
-│   │   │       ├── model
-
-│   │   │       │   └── Employee.java
-
-│   │   │       │
-
-│   │   │       ├── repository
-
-│   │   │       │   └── EmployeeRepository.java
-
-│   │   │       │
-
-│   │   │       ├── service
-
-│   │   │       │   └── EmployeeService.java
-
-│   │   │       │
-
-│   │   │       └── exception
-
-│   │   │           ├── EmployeeNotFoundException.java
-
-│   │   │           ├── ErrorResponse.java
-
-│   │   │           └── GlobalExceptionHandler.java
-
-│   │   │
-
-│   │   └── resources
-
-│   │       └── application.yaml
-
-│   │
-
-│   └── test
-
-│       └── java
-
-│
-
-├── pom.xml
-
-└── README.md
-
-```
-
-
-
-\## 🔌 API Endpoints
-
-
+## 🔌 REST API
 
 | Method   | Endpoint          | Description             |
-
 | -------- | ----------------- | ----------------------- |
-
 | `GET`    | `/employees`      | Retrieve all employees  |
-
 | `GET`    | `/employees/{id}` | Retrieve employee by ID |
-
 | `POST`   | `/employees`      | Create a new employee   |
-
 | `PUT`    | `/employees/{id}` | Update an employee      |
-
 | `DELETE` | `/employees/{id}` | Delete an employee      |
 
+### Create Employee
 
-
-\## 🧪 Example Request
-
-
-
-\### Create Employee
-
-
+**Request**
 
 ```http
-
 POST /employees
-
 Content-Type: application/json
-
 ```
-
-
 
 ```json
-
 {
-
-&#x20; "name": "John Smith",
-
-&#x20; "department": "Engineering",
-
-&#x20; "salary": 95000
-
+  "name": "John Smith",
+  "department": "Engineering",
+  "salary": 95000
 }
-
 ```
 
-
-
-\### Example Response
-
-
+**Response**
 
 ```json
-
 {
-
-&#x20; "id": 1,
-
-&#x20; "name": "John Smith",
-
-&#x20; "department": "Engineering",
-
-&#x20; "salary": 95000
-
+  "id": 1,
+  "name": "John Smith",
+  "department": "Engineering",
+  "salary": 95000
 }
-
 ```
 
+---
 
+## 🗄️ Database
 
-\## 🗄️ Database
-
-
-
-The application currently uses an \*\*H2 in-memory database\*\* for local development and testing.
-
-
-
-Example configuration:
-
-
+The application currently uses an **H2 in-memory database** for local development.
 
 ```yaml
-
 spring:
+  datasource:
+    url: jdbc:h2:mem:employee-db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
 
-&#x20; datasource:
-
-&#x20;   url: jdbc:h2:mem:employee-db
-
-&#x20;   driver-class-name: org.h2.Driver
-
-&#x20;   username: sa
-
-&#x20;   password:
-
-
-
-&#x20; jpa:
-
-&#x20;   hibernate:
-
-&#x20;     ddl-auto: create
-
-&#x20;   show-sql: true
-
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
 ```
 
+This allows the application to run without requiring an external database.
 
+A future version will introduce **PostgreSQL** for production-style persistence.
 
-\## ▶️ Running the Application
+---
 
-
-
-Clone the repository:
-
-
-
-```bash
-
-git clone <repository-url>
-
-cd employee-api
-
-```
-
-
-
-Run using Maven:
-
-
-
-```bash
-
-./mvnw spring-boot:run
-
-```
-
-
-
-On Windows:
-
-
-
-```cmd
-
-mvnw.cmd spring-boot:run
-
-```
-
-
-
-The application runs on:
-
-
+## 📁 Project Structure
 
 ```text
-
-http://localhost:8083
-
+employee-api/
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com.example.employee_api/
+│   │   │       │
+│   │   │       ├── controller/
+│   │   │       │   └── EmployeeController.java
+│   │   │       │
+│   │   │       ├── model/
+│   │   │       │   └── Employee.java
+│   │   │       │
+│   │   │       ├── repository/
+│   │   │       │   └── EmployeeRepository.java
+│   │   │       │
+│   │   │       ├── service/
+│   │   │       │   └── EmployeeService.java
+│   │   │       │
+│   │   │       └── exception/
+│   │   │           ├── EmployeeNotFoundException.java
+│   │   │           ├── ErrorResponse.java
+│   │   │           └── GlobalExceptionHandler.java
+│   │   │
+│   │   └── resources/
+│   │       └── application.yaml
+│   │
+│   └── test/
+│
+├── pom.xml
+├── mvnw
+├── mvnw.cmd
+└── README.md
 ```
 
+---
 
+## ▶️ Running Locally
 
-\## 🧪 Running Tests
+### Prerequisites
 
+* Java 17+
+* Maven 3.9+ (optional — Maven Wrapper is included)
 
-
-Run:
-
-
+### Clone
 
 ```bash
-
-./mvnw test
-
+git clone <repository-url>
+cd employee-api
 ```
 
+### Run
 
+**Linux / macOS**
 
-Windows:
+```bash
+./mvnw spring-boot:run
+```
 
-
+**Windows**
 
 ```cmd
-
-mvnw.cmd test
-
+mvnw.cmd spring-boot:run
 ```
 
+The application starts on:
 
+```text
+http://localhost:8083
+```
 
-\## 🔮 Planned Improvements
+---
 
+## 🧪 Testing
 
+Run the test suite using Maven:
 
-This project is intentionally being evolved toward a production-style backend service.
+**Linux / macOS**
 
+```bash
+./mvnw test
+```
 
+**Windows**
 
-Planned enhancements include:
+```cmd
+mvnw.cmd test
+```
 
+The project currently contains the Spring Boot test foundation. Additional unit and integration tests will be added as the application evolves.
 
+---
 
-\* \[ ] Swagger / OpenAPI documentation
+## 🚀 Roadmap
 
-\* \[ ] Mockito unit testing
+The goal is to evolve this project from a basic CRUD service into a production-oriented backend system.
 
-\* \[ ] Integration testing
+### API & Application
 
-\* \[ ] Bean validation
+* [ ] DTO layer
+* [ ] Bean validation
+* [ ] Pagination and sorting
+* [ ] Advanced employee search
+* [ ] Filtering and querying
+* [ ] API versioning
 
-\* \[ ] DTO layer
+### Testing
 
-\* \[ ] Pagination and sorting
+* [ ] Mockito unit tests
+* [ ] Service-layer testing
+* [ ] Controller tests
+* [ ] Integration tests
+* [ ] Testcontainers
 
-\* \[ ] Advanced employee search
+### API Documentation
 
-\* \[ ] PostgreSQL support
+* [ ] Swagger / OpenAPI
+* [ ] API examples
+* [ ] Error response documentation
 
-\* \[ ] Docker containerization
+### Database & Performance
 
-\* \[ ] GitHub Actions CI/CD
+* [ ] PostgreSQL
+* [ ] Database migrations
+* [ ] Index optimization
+* [ ] Query optimization
+* [ ] Transaction management
 
-\* \[ ] Spring Boot Actuator
+### Production Engineering
 
-\* \[ ] Structured logging
+* [ ] Docker
+* [ ] GitHub Actions CI/CD
+* [ ] Spring Boot Actuator
+* [ ] Structured logging
+* [ ] Externalized configuration
+* [ ] Health checks
+* [ ] AWS deployment
 
-\* \[ ] AWS deployment
+### Architecture
 
-\* \[ ] Production-ready configuration
+* [ ] Security / authentication
+* [ ] Role-based authorization
+* [ ] Caching
+* [ ] Observability
+* [ ] Production deployment architecture
 
+---
 
+## 🎯 Engineering Focus
 
-\## 🎯 Purpose
+This project is being developed as a practical backend engineering exercise with an emphasis on:
 
+* **Clean architecture**
+* **REST API design**
+* **Database interaction**
+* **Exception handling**
+* **Automated testing**
+* **Performance**
+* **Cloud deployment**
+* **Production readiness**
+* **Scalable backend architecture**
 
+The objective is not simply to implement CRUD operations, but to progressively evolve the application using patterns and practices used in real-world backend systems.
 
-This project is part of my backend engineering practice focused on building \*\*production-oriented Java/Spring Boot services\*\*, with an emphasis on REST APIs, database design, testing, cloud deployment, and scalable backend architecture.
+---
 
+## 👨‍💻 Author
 
-
-\## 👨‍💻 Author
-
-
-
-\*\*Ronish Panjwani\*\*
-
-
+**Ronish Panjwani**
 
 Senior Java / Full Stack Software Engineer
-
-
-
