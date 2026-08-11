@@ -56,4 +56,17 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long>{
 	 
 	 @Query("Select e FROM Employee e WHERE e.department = :department AND e.salary > :minSalary")
 	 Page<Employee> searchEmployees(@Param("department") String department, @Param("minSalary") double minSalary, Pageable pageable);
+
+	 @Query("""
+			    SELECT e
+			    FROM Employee e
+			    WHERE (:department IS NULL OR e.department = :department)
+			      AND (:minSalary IS NULL OR e.salary >= :minSalary)
+			      AND (:maxSalary IS NULL OR e.salary <= :maxSalary)
+			""")
+			Page<Employee> searchEmployee(
+			        @Param("department") String department,
+			        @Param("minSalary") Double minSalary,
+			        @Param("maxSalary") Double maxSalary,
+			        Pageable pageable);
 }

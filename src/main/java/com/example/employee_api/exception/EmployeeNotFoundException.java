@@ -1,4 +1,4 @@
-package com.example.employeeapi.exception;
+package com.example.employee_api.exception;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -31,19 +31,18 @@ public class EmployeeController {
 	}
 	
 	@GetMapping
-	public Page<Employee> getEmployees(Pageable page) {
-		return employeeService.getEmployees(page);
+	public Page<Employee> getEmployees(@RequestParam(required = false) String department,
+	        @RequestParam(required = false) Double minSalary,
+	        @RequestParam(required = false) Double maxSalary,Pageable page) {
+		return employeeService.searchEmployee(department,
+	            minSalary,
+	            maxSalary,
+	            page);
 	}
 	
 	@GetMapping("/{id}")
 	public ResponseEntity<Employee> getEmployeeId(@PathVariable Long id) {
-		Employee employee = employeeService.getEmployeeById(id);
-		
-		if(employee == null) {
-			return ResponseEntity.notFound().build();
-		}
-		
-		return ResponseEntity.ok(employee);
+		return ResponseEntity.ok(employeeService.getEmployeeById(id));
 	}
 	
 	@PostMapping

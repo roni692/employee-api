@@ -6,9 +6,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import com.example.employee_api.exception.EmployeeNotFoundException;
 import com.example.employee_api.model.Employee;
 import com.example.employee_api.repository.EmployeeRepository;
-import com.example.employeeapi.exception.EmployeeNotFoundException;
 
 @Service
 public class EmployeeService {
@@ -88,6 +88,19 @@ public class EmployeeService {
         return employeeRepository.searchEmployees(
                 department,
                 minSalary,
+                pageable);
+    }
+    
+    public Page<Employee> searchEmployee(
+            String department,
+            Double minSalary,
+            Double maxSalary,
+            Pageable pageable) {
+
+        return employeeRepository.searchEmployee(
+                department,
+                minSalary,
+                maxSalary,
                 pageable);
     }
 }
